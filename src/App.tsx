@@ -92,11 +92,12 @@ export default function App() {
     xhr.responseType = 'json'
     xhr.upload.onprogress = (event) => { if (event.lengthComputable) setUploadProgress(Math.round(event.loaded / event.total * 100)) }
     xhr.upload.onloadend = () => { setUploadProgress(100); setStatus('processing'); setProcessProgress(35) }
-    xhr.upload.onerror = () => { setStatus('error'); setError('Upload terputus. Periksa koneksi dan coba lagi.'); }
+    xhr.upload.onerror = () => { setStatus('error'); setError('Upload terputus. Server tidak terjangkau. Periksa koneksi lalu coba lagi.'); }
+    xhr.onerror = () => { setStatus('error'); setError('Server tidak terjangkau atau CORS menolak origin ini. Cek URL API dan ALLOWED_ORIGIN di backend.'); }
     xhr.onreadystatechange = () => {
       if (xhr.readyState !== XMLHttpRequest.DONE) return
       if (xhr.status >= 200 && xhr.status < 300 && xhr.response) { setProcessProgress(100); setStatus('done'); setResult(xhr.response as ApiResult); setBefore(xhr.response.source); setAfter(xhr.response.output) }
-      else { setStatus('error'); setError(xhr.response?.error || `Server menolak proses (HTTP ${xhr.status || 'tidak diketahui'}).`); setProcessProgress(0) }
+      else { setStatus('error'); setError(xhr.response?.error || (xhr.status === 413 ? 'File terlalu besar untuk batas upload server.' : `Server menolak proses (HTTP ${xhr.status || 'tidak diketahui'}).`)); setProcessProgress(0) }
     }
     const form = new FormData(); form.append('video', file); xhr.send(form)
     const ticker = window.setInterval(() => setProcessProgress((current) => Math.min(current + 5, 90)), 350)
