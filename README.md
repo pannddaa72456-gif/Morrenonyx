@@ -53,10 +53,9 @@ ALLOWED_ORIGIN=https://morrenonyx.vercel.app,https://preview.morrenonyx.com
 1. Buka domain Vercel dari Chrome Android.
 2. Tap area upload atau pilih file video dari file picker. Drag-and-drop juga tersedia pada browser yang mendukungnya.
 3. Pastikan preview muncul dan kartu **SEBELUM** menampilkan nilai atau pesan `Perlu ffprobe`, bukan panel kosong.
-4. Tap **PROSES**. Progress upload dan proses akan tampil.
-5. Pilih metode sebelum memproses: **Remux** untuk video bersih tanpa re-encode, **Enhanced** sebagai default paling kompatibel, atau **HQ** untuk HEVC Main10/10-bit. HQ membutuhkan waktu lebih lama dan file dapat lebih besar.
-6. Setelah selesai, bandingkan kartu **SEBELUM** dan **SESUDAH**. Kartu menampilkan resolusi, FPS, codec, profil, pixel format, bitrate, durasi, ukuran, dan audio. Lalu tap **AMBIL MP4**.
-7. Jika backend sudah online, tes juga `https://<domain-railway>/health` dan pastikan responsnya `{ "status": "ok" }`.
+4. Tap tombol **HQ Methode**. Pipeline otomatis membaca source dan memilih jalur pemrosesan yang paling tepat.
+5. Setelah selesai, bandingkan kartu **SEBELUM** dan **SESUDAH**. Kartu menampilkan resolusi, FPS, codec, profil, pixel format, bitrate, durasi, ukuran, dan audio. Lalu tap **AMBIL MP4**.
+6. Jika backend sudah online, tes juga `https://<domain-railway>/health` dan pastikan responsnya `{ "status": "ok" }`.
 
 ## Error yang ditampilkan
 
@@ -64,4 +63,4 @@ Frontend menampilkan pesan jelas untuk server tidak terjangkau, CORS yang ditola
 
 ## Alur produk
 
-Video dipilih melalui picker atau drag-and-drop. Browser langsung menampilkan preview dan metadata yang bisa dibaca HTML5; FPS, codec, dan audio yang tidak tersedia di browser ditandai `Perlu ffprobe`, bukan dikosongkan. Tombol `PROSES` tetap berada di alur utama. Server mengembalikan spesifikasi sumber dan output yang terverifikasi ffprobe, lalu tombol `AMBIL MP4` muncul saat selesai.
+Video dipilih melalui picker atau drag-and-drop. Browser langsung menampilkan preview dan metadata yang bisa dibaca HTML5; FPS, codec, dan audio yang tidak tersedia di browser ditandai `Perlu ffprobe`, bukan dikosongkan. Tombol `HQ Methode` tetap berada di alur utama. Server mengembalikan spesifikasi sumber dan output yang terverifikasi ffprobe, lalu tombol `AMBIL MP4` muncul saat selesai.
