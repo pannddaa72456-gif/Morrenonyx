@@ -54,8 +54,9 @@ ALLOWED_ORIGIN=https://morrenonyx.vercel.app,https://preview.morrenonyx.com
 2. Tap area upload atau pilih file video dari file picker. Drag-and-drop juga tersedia pada browser yang mendukungnya.
 3. Pastikan preview muncul dan kartu **SEBELUM** menampilkan nilai atau pesan `Perlu ffprobe`, bukan panel kosong.
 4. Tap **PROSES**. Progress upload dan proses akan tampil.
-5. Setelah selesai, bandingkan kartu **SEBELUM** dan **SESUDAH**, lalu tap **AMBIL MP4**.
-6. Jika backend sudah online, tes juga `https://<domain-railway>/health` dan pastikan responsnya `{ "status": "ok" }`.
+5. Pilih metode sebelum memproses: **Remux** untuk video bersih tanpa re-encode, **Enhanced** sebagai default paling kompatibel, atau **HQ** untuk HEVC Main10/10-bit. HQ membutuhkan waktu lebih lama dan file dapat lebih besar.
+6. Setelah selesai, bandingkan kartu **SEBELUM** dan **SESUDAH**. Kartu menampilkan resolusi, FPS, codec, profil, pixel format, bitrate, durasi, ukuran, dan audio. Lalu tap **AMBIL MP4**.
+7. Jika backend sudah online, tes juga `https://<domain-railway>/health` dan pastikan responsnya `{ "status": "ok" }`.
 
 ## Error yang ditampilkan
 
